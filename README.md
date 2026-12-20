@@ -94,6 +94,8 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUC
 
 ✅ A senha `msfadmin` foi quebrada com sucesso.
 
+![Ataque de força bruta no FTP com o Medusa encontrando a senha msfadmin](images/01-ftp-sucesso.webp)
+
 **4. O que eu aprendi aqui:** a senha caiu quase instantaneamente porque `msfadmin` é uma senha **padrão e óbvia** (usuário e senha iguais, e de conhecimento público). Isso mostra na prática por que senhas de fábrica e senhas fracas são tão perigosas: qualquer lista básica as encontra em segundos. A lição é trocar a senha padrão por uma senha forte já na instalação de qualquer serviço.
 
 ## 🌐 Cenário 2 — Força bruta em formulário de login web (DVWA) ✅ (executado)
@@ -121,6 +123,8 @@ Senha:   password
 ```
 
 **4. O que eu aprendi aqui:** duas coisas. Primeira, **toda ferramenta tem limitações** — o módulo web do Medusa não lida bem com logins que redirecionam, o que pode gerar **falsos positivos**. Segunda, e mais importante: **sempre valide o resultado**. Um bom profissional confirma manualmente o que a ferramenta aponta, em vez de aceitar a saída automática como verdade.
+
+![Medusa no formulário web do DVWA retornando vários sucessos — os falsos positivos causados pelo redirect HTTP 302](images/02-dvwa-web-login.png)
 
 ## 🗂️ Cenário 3 — Password spraying em SMB + enumeração ✅ (executado)
 
@@ -176,6 +180,8 @@ smbclient -L //192.168.56.102 -U msfadmin
 A conexão listou os compartilhamentos (`tmp`, `opt`, `IPC$`, `ADMIN$`, `msfadmin`…), confirmando o acesso real.
 
 **6. O que eu aprendi aqui:** o password spraying é mais **furtivo** que a força bruta, porque espalha o risco entre vários usuários em vez de atacar um só. E uma observação técnica que só deu pra ver comparando os cenários: aqui o Medusa deu um resultado **limpo** (só a credencial verdadeira foi marcada como sucesso), porque o **SMB devolve um sinal claro de sucesso/falha** — diferente do formulário web (Cenário 2), cujo redirect confundia a ferramenta. A lição central continua: **senhas padrão e fracas (usuário = senha) são o elo mais frágil.**
+
+![Password spraying no SMB com o Medusa encontrando msfadmin e validação do acesso via smbclient](images/03-smb-spraying-sucesso.png)
 
 ## 🛡️ Medidas de proteção (mitigação)
 
